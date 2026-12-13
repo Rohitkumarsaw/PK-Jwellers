@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="pkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5E1120"/>
+      <stop offset="55%" stop-color="#330710"/>
+      <stop offset="100%" stop-color="#120205"/>
+    </linearGradient>
+    <linearGradient id="pkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="45%" stop-color="#E5BE53"/>
+      <stop offset="85%" stop-color="#C89624"/>
+      <stop offset="100%" stop-color="#FBE18D"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#pkBg)" stroke="#4A0E17" stroke-width="2"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="url(#pkGold)" stroke-width="3.2"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="url(#pkGold)" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+  <polygon points="60,13 68,21 60,29 52,21" fill="url(#pkGold)"/>
+  <polygon points="44,19 49,24 44,28 40,24" fill="url(#pkGold)"/>
+  <polygon points="76,19 80,24 76,28 71,24" fill="url(#pkGold)"/>
+  <text x="60" y="73" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="38" fill="url(#pkGold)" letter-spacing="1.5">PK</text>
+  <path d="M34,85 Q60,96 86,85" fill="none" stroke="url(#pkGold)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="60" cy="95" r="3" fill="url(#pkGold)"/>
+</svg>
