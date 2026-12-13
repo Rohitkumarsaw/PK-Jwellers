@@ -160,42 +160,110 @@ if (strlen($waNumber) === 10) $waNumber = '91' . $waNumber;
         </div>
     </div>
 
-    <!-- Sticky Luxury Navbar -->
-    <header class="sticky top-3 z-50 px-3 sm:px-6 mt-3">
-        <div class="max-w-7xl mx-auto luxury-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shadow-2xl">
-            <a href="index.php" class="flex items-center gap-3.5 group shrink-0">
-                <img src="<?= htmlspecialchars($logoSrc) ?>?v=6" alt="<?= htmlspecialchars($shop['shop_name']) ?>" class="pk-brand-logo w-12 h-12 rounded-full object-cover shrink-0 shadow-lg group-hover:scale-105 transition">
-                <div>
-                    <span class="font-['Cinzel'] font-extrabold text-base sm:text-xl tracking-wider text-[#FBE18D] block leading-tight">
-                        <?= htmlspecialchars($shop['shop_name']) ?>
-                    </span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-300 block">
-                        <?= htmlspecialchars($shop['bis_info']) ?>
-                    </span>
+    <style>
+        html, body { max-width: 100%; overflow-x: hidden; }
+        #showroom .luxury-card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transform: none !important; }
+        
+        /* Liquid Glass Navigation Pill Bar & Buttons */
+        .pk-liquid-nav {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(229, 190, 83, 0.08) 100%);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid rgba(251, 225, 141, 0.28);
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25),
+                inset 0 -1px 1px rgba(229, 190, 83, 0.14);
+        }
+        .pk-liquid-btn {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pk-liquid-btn:hover {
+            background: linear-gradient(135deg, rgba(251, 225, 141, 0.26) 0%, rgba(212, 175, 55, 0.12) 100%);
+            border-color: rgba(251, 225, 141, 0.55);
+            color: #FBE18D !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+        html.light-theme .pk-liquid-nav {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 240, 222, 0.58) 100%);
+            border-color: rgba(110, 18, 35, 0.20);
+            box-shadow: 0 10px 26px rgba(61, 10, 20, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+        html.light-theme .pk-liquid-btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 236, 214, 0.55) 100%);
+            border-color: rgba(110, 18, 35, 0.14);
+            color: #3D0A14 !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        html.light-theme .pk-liquid-btn:hover {
+            background: linear-gradient(135deg, #4A0E17 0%, #2B070E 100%);
+            border-color: #C89624;
+            color: #FBE18D !important;
+        }
+    </style>
+
+    <!-- Sticky Luxury Navbar (Mobile + Desktop Responsive) -->
+    <header class="sticky top-2 sm:top-3 z-50 px-2.5 sm:px-6 mt-2 sm:mt-3">
+        <div class="max-w-7xl mx-auto luxury-card rounded-2xl px-3 sm:px-6 py-2.5 sm:py-3 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 sm:gap-4">
+                <a href="index.php" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 flex-1 lg:flex-initial">
+                    <img src="<?= htmlspecialchars($logoSrc) ?>?v=6" alt="<?= htmlspecialchars($shop['shop_name']) ?>" class="pk-brand-logo w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover shrink-0 shadow-lg group-hover:scale-105 transition">
+                    <div class="min-w-0">
+                        <span class="font-['Cinzel'] font-extrabold text-sm sm:text-xl tracking-wide sm:tracking-wider text-[#FBE18D] block leading-tight truncate">
+                            <?= htmlspecialchars($shop['shop_name']) ?>
+                        </span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-stone-300 block truncate">
+                            <?= htmlspecialchars($shop['bis_info']) ?>
+                        </span>
+                    </div>
+                </a>
+
+                <div class="hidden lg:flex flex-1 justify-center px-2">
+                    <nav class="pk-liquid-nav inline-flex items-center justify-center gap-1.5 p-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase text-stone-100">
+                        <a href="#collections" class="pk-liquid-btn px-4 py-2 rounded-full">Collections</a>
+                        <a href="#gold-exchange" class="pk-liquid-btn px-4 py-2 rounded-full">Gold Exchange</a>
+                        <?php if (!empty($owners)): ?>
+                            <a href="#owners" class="pk-liquid-btn px-4 py-2 rounded-full">Owners</a>
+                        <?php endif; ?>
+                        <a href="#showroom" class="pk-liquid-btn px-4 py-2 rounded-full">Showroom & Map</a>
+                    </nav>
                 </div>
-            </a>
 
-            <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wider uppercase text-stone-200">
-                <a href="#collections" class="hover:text-[#FBE18D] transition">Collections</a>
-                <a href="#gold-exchange" class="hover:text-[#FBE18D] transition">Gold Exchange</a>
-                <?php if (!empty($owners)): ?>
-                    <a href="#owners" class="hover:text-[#FBE18D] transition">Owners</a>
-                <?php endif; ?>
-                <a href="#showroom" class="hover:text-[#FBE18D] transition">Showroom & Map</a>
-            </nav>
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button onclick="togglePkTheme()" type="button" aria-label="Toggle Theme" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/30 text-xs font-semibold flex items-center gap-1.5">
+                        <span class="theme-toggle-icon">☀️</span>
+                        <span class="theme-toggle-label hidden sm:inline">Light</span>
+                    </button>
+                    <a href="https://wa.me/<?= htmlspecialchars($waNumber) ?>?text=<?= rawurlencode('Hello ' . $shop['shop_name'] . ', I would like to enquire about your jewellery collection.') ?>" target="_blank"
+                       class="gold-cta font-bold text-[11px] sm:text-xs px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-md hover:brightness-105 transition whitespace-nowrap">
+                        WhatsApp
+                    </a>
+                    <a href="admin/login.php" title="Showroom Admin" class="hidden md:inline-flex px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs text-stone-300">
+                        Admin
+                    </a>
+                    <button type="button" onclick="document.getElementById('pkMobileNav').classList.toggle('hidden')" aria-label="Menu"
+                            class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/30 text-[#FBE18D] text-sm font-bold leading-none">
+                        ☰
+                    </button>
+                </div>
+            </div>
 
-            <div class="flex items-center gap-2.5">
-                <button onclick="togglePkTheme()" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/30 text-xs font-semibold flex items-center gap-1.5">
-                    <span class="theme-toggle-icon">☀️</span>
-                    <span class="theme-toggle-label hidden sm:inline">Light</span>
-                </button>
-                <a href="https://wa.me/<?= htmlspecialchars($waNumber) ?>?text=<?= rawurlencode('Hello ' . $shop['shop_name'] . ', I would like to enquire about your jewellery collection.') ?>" target="_blank"
-                   class="gold-cta font-bold text-xs px-4 py-2.5 rounded-xl shadow-md hover:brightness-105 transition">
-                    WhatsApp
-                </a>
-                <a href="admin/login.php" title="Showroom Admin" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs text-stone-300">
-                    Admin
-                </a>
+            <!-- Mobile Collapsible Liquid Glass Navigation Drawer -->
+            <div id="pkMobileNav" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10">
+                <div class="pk-liquid-nav p-2 rounded-2xl flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-100">
+                    <a href="#collections" onclick="document.getElementById('pkMobileNav').classList.add('hidden')" class="pk-liquid-btn px-3.5 py-2 rounded-full text-center">Collections</a>
+                    <a href="#gold-exchange" onclick="document.getElementById('pkMobileNav').classList.add('hidden')" class="pk-liquid-btn px-3.5 py-2 rounded-full text-center">Gold Exchange</a>
+                    <?php if (!empty($owners)): ?>
+                        <a href="#owners" onclick="document.getElementById('pkMobileNav').classList.add('hidden')" class="pk-liquid-btn px-3.5 py-2 rounded-full text-center">Owners</a>
+                    <?php endif; ?>
+                    <a href="#showroom" onclick="document.getElementById('pkMobileNav').classList.add('hidden')" class="pk-liquid-btn px-3.5 py-2 rounded-full text-center">Showroom & Map</a>
+                    <a href="admin/login.php" class="pk-liquid-btn px-4 py-2 rounded-full text-center border-[#D4AF37]/40">Admin Panel ↗</a>
+                </div>
             </div>
         </div>
     </header>
@@ -299,7 +367,7 @@ if (strlen($waNumber) === 10) $waNumber = '91' . $waNumber;
                                 <?= htmlspecialchars(($prod['tag'] ?? $prod['badge'] ?? 'BIS 916 Hallmarked')) ?>
                             </span>
                         <?php endif; ?>
-                        <span class="absolute bottom-3 left-3 bg-black/80 border border-white/15 text-white text-[11px] font-semibold px-3 py-1 rounded-lg">
+                        <span class="pk-weight-pill absolute bottom-3 left-3 bg-black/85 border border-[#D4AF37]/40 text-white text-[11px] font-semibold px-3 py-1 rounded-lg shadow-md">
                             <?= htmlspecialchars($prod['purity']) ?> • <?= number_format($wt, 3) ?>g
                         </span>
                     </div>
@@ -450,14 +518,40 @@ if (strlen($waNumber) === 10) $waNumber = '91' . $waNumber;
                     </a>
                 <?php endif; ?>
             </div>
-            <div class="lg:col-span-7">
-                <div class="rounded-2xl overflow-hidden border border-[#D4AF37]/40 h-72 sm:h-80 bg-black/40">
-                    <?php if (!empty($shop['gmap_embed'])): ?>
-                        <iframe src="<?= htmlspecialchars($shop['gmap_embed']) ?>" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    <?php else: ?>
-                        <div class="w-full h-full flex items-center justify-center text-xs text-stone-400">Map location configured in Admin Profile</div>
+            <div class="hidden lg:block lg:col-span-7 w-full min-w-0">
+                <div id="pkMapWrap" data-map-src="<?= htmlspecialchars(str_replace('https://maps.google.com/maps?', 'https://www.google.com/maps?', $shop['gmap_embed'] ?? '')) ?>"
+                     class="w-full rounded-2xl overflow-hidden border border-[#D4AF37]/40 shadow-xl"
+                     style="position:relative; width:100%; height:340px; background:#140407;">
+                    <?php if (empty($shop['gmap_embed'])): ?>
+                        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:12px; color:#a8a29e;">
+                            Map location configured in Admin Profile
+                        </div>
                     <?php endif; ?>
                 </div>
+                <script>
+                    (function() {
+                        function mountDesktopMap() {
+                            if (window.innerWidth < 1024) return;
+                            var wrap = document.getElementById('pkMapWrap');
+                            if (!wrap || wrap.querySelector('iframe')) return;
+                            var src = wrap.getAttribute('data-map-src');
+                            if (!src) return;
+                            var frm = document.createElement('iframe');
+                            frm.src = src;
+                            frm.style.cssText = 'position:absolute; top:0; left:0; width:100%; height:100%; border:0; display:block;';
+                            frm.setAttribute('loading', 'lazy');
+                            frm.setAttribute('allowfullscreen', '');
+                            frm.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+                            wrap.appendChild(frm);
+                        }
+                        if (document.readyState === 'complete') {
+                            mountDesktopMap();
+                        } else {
+                            window.addEventListener('load', mountDesktopMap);
+                        }
+                        window.addEventListener('resize', mountDesktopMap);
+                    })();
+                </script>
             </div>
         </div>
     </section>

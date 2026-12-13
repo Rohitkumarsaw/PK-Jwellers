@@ -206,27 +206,55 @@
                 background-color: rgba(255, 255, 255, 0.9) !important;
             }
 
-            /* Dark Maroon Containers keep Bright Gold & White Text */
+            /* Dark Maroon Containers (Ticker, Hero Badge, Live Showroom Board) keep Ivory & Bright Gold Text */
             html.light-theme body .bullion-bar,
             html.light-theme body .hero-badge-card,
-            html.light-theme body .atelier-sidebar {
-                background: linear-gradient(135deg, #4A0E17 0%, #24060B 100%) !important;
+            html.light-theme body .atelier-sidebar,
+            html.light-theme body [class*="bg-[#24060B]"],
+            html.light-theme body [class*="bg-[#2B070E]"],
+            html.light-theme body [class*="bg-[#3D0A14]"],
+            html.light-theme body [class*="bg-[#180408]"] {
+                background-color: #2B070E !important;
+                color: #FFF9EE !important;
             }
 
+            html.light-theme body [class*="bg-[#180408]"] {
+                background-color: #1A0408 !important;
+                border-color: rgba(251, 225, 141, 0.25) !important;
+            }
+
+            html.light-theme body [class*="bg-[#24060B]"] .text-white,
+            html.light-theme body [class*="bg-[#2B070E]"] .text-white,
+            html.light-theme body [class*="bg-[#3D0A14]"] .text-white,
+            html.light-theme body [class*="bg-[#180408]"] .text-white,
             html.light-theme body .bullion-bar .text-white,
             html.light-theme body .hero-badge-card .text-white,
             html.light-theme body .atelier-sidebar .text-white {
                 color: #FFFFFF !important;
             }
 
+            html.light-theme body [class*="bg-[#24060B]"] .text-stone-100,
+            html.light-theme body [class*="bg-[#24060B]"] .text-stone-200,
+            html.light-theme body [class*="bg-[#24060B]"] .text-stone-300,
+            html.light-theme body [class*="bg-[#24060B]"] .text-stone-400,
+            html.light-theme body [class*="bg-[#2B070E]"] .text-stone-200,
+            html.light-theme body [class*="bg-[#2B070E]"] .text-stone-300,
+            html.light-theme body [class*="bg-[#3D0A14]"] .text-stone-200,
+            html.light-theme body [class*="bg-[#3D0A14]"] .text-stone-300,
+            html.light-theme body [class*="bg-[#180408]"] .text-stone-200,
+            html.light-theme body [class*="bg-[#180408]"] .text-stone-300,
+            html.light-theme body [class*="bg-[#180408]"] .text-stone-400,
+            html.light-theme body .bullion-bar .text-stone-200,
             html.light-theme body .bullion-bar .text-stone-300,
-            html.light-theme body .bullion-bar .text-stone-400,
             html.light-theme body .atelier-sidebar .text-stone-200,
-            html.light-theme body .atelier-sidebar .text-stone-300,
-            html.light-theme body .atelier-sidebar .text-stone-400 {
-                color: #F7E7CE !important;
+            html.light-theme body .atelier-sidebar .text-stone-300 {
+                color: #FFF4DC !important;
             }
 
+            html.light-theme body [class*="bg-[#24060B]"] [class*="text-[#"],
+            html.light-theme body [class*="bg-[#2B070E]"] [class*="text-[#"],
+            html.light-theme body [class*="bg-[#3D0A14]"] [class*="text-[#"],
+            html.light-theme body [class*="bg-[#180408]"] [class*="text-[#"],
             html.light-theme body .bullion-bar [class*="text-gold"],
             html.light-theme body .bullion-bar [class*="text-[#"],
             html.light-theme body .hero-badge-card [class*="text-gold"],
@@ -246,9 +274,14 @@
                 border-color: rgba(251, 225, 141, 0.30) !important;
             }
 
-            html.light-theme body .product-card span[class*="bg-black/55"] {
-                background-color: rgba(36, 6, 11, 0.85) !important;
-                color: #FBE18D !important;
+            html.light-theme body .product-card span[class*="bg-black/55"],
+            html.light-theme body .catalog-item span[class*="bg-black/80"],
+            html.light-theme body .catalog-item span[class*="bg-[#2B060C]"],
+            html.light-theme body .pk-weight-pill {
+                background-color: rgba(24, 5, 9, 0.92) !important;
+                color: #FFF9EE !important;
+                -webkit-text-fill-color: #FFF9EE !important;
+                border-color: rgba(229, 190, 83, 0.45) !important;
             }
         `;
         document.head.appendChild(style);
